@@ -5,8 +5,11 @@ import java.util.Set;
 
 public class Partida {
 
+    public static final int MAX_FALLOS = 6;
+
     private final String palabraSecreta;
     private final Set<Character> aciertos = new HashSet<>();
+    private int fallos;
 
     public Partida(String palabraSecreta) {
         if (palabraSecreta == null || palabraSecreta.isBlank()) {
@@ -24,6 +27,7 @@ public class Partida {
             aciertos.add(l);
             return Resultado.ACIERTO;
         }
+        fallos++;
         return Resultado.FALLO;
     }
 
@@ -42,6 +46,10 @@ public class Partida {
         return palabraSecreta;
     }
 
+    public int getFallos() {
+        return fallos;
+    }
+
     public boolean estaGanada() {
         for (char c : palabraSecreta.toCharArray()) {
             if (!aciertos.contains(c)) {
@@ -49,5 +57,9 @@ public class Partida {
             }
         }
         return true;
+    }
+
+    public boolean estaPerdida() {
+        return fallos >= MAX_FALLOS;
     }
 }
