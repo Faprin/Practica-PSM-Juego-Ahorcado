@@ -5,19 +5,25 @@ import java.util.Scanner;
 public class Juego {
 
     private final BancoPalabras banco;
+    private final Dibujo dibujo;
     private final Scanner entrada;
     private Partida partida;
 
     public Juego() {
-        banco = new BancoPalabras();
-        entrada = new Scanner(System.in);
+        this(new BancoPalabras(), new Dibujo(), new Scanner(System.in));
+    }
+
+    public Juego(BancoPalabras banco, Dibujo dibujo, Scanner entrada) {
+        this.banco = banco;
+        this.dibujo = dibujo;
+        this.entrada = entrada;
     }
 
     public void jugar() {
         partida = new Partida(banco.palabraAleatoria());
         System.out.println("=== JUEGO DEL AHORCADO ===");
 
-        while (!partida.estaGanada()) {
+        while (!partida.estaGanada() && !partida.estaPerdida()) {
             mostrarEstado();
             if (!entrada.hasNextLine()) {
                 System.out.println("\nEntrada cerrada. Partida abandonada.");
@@ -30,6 +36,8 @@ public class Juego {
                 case INVALIDA -> "Introduce una sola letra.";
             });
         }
+        System.out.println();
+        System.out.println(dibujo.dibujar(partida.getFallos()));
         System.out.println("Palabra: " + partida.getPalabraOculta());
     }
 
@@ -40,7 +48,9 @@ public class Juego {
 
     private void mostrarEstado() {
         System.out.println();
+        System.out.println(dibujo.dibujar(partida.getFallos()));
         System.out.println("Palabra: " + partida.getPalabraOculta());
+        System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
         System.out.print("Introduce una letra: ");
     }
 }
