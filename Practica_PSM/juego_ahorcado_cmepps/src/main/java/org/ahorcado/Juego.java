@@ -20,14 +20,18 @@ public class Juego {
     }
 
     public void jugar() {
-        partida = new Partida(banco.palabraAleatoria());
         System.out.println("=== JUEGO DEL AHORCADO ===");
+        jugarPartida(new Partida(banco.palabraAleatoria()));
+    }
+
+    public boolean jugarPartida(Partida nueva) {
+        partida = nueva;
 
         while (!partida.estaGanada() && !partida.estaPerdida()) {
             mostrarEstado();
             if (!entrada.hasNextLine()) {
                 System.out.println("\nEntrada cerrada. Partida abandonada.");
-                return;
+                return false;
             }
             Resultado resultado = partida.adivinar(leerLetra());
             System.out.println(switch (resultado) {
@@ -37,6 +41,7 @@ public class Juego {
             });
         }
         mostrarResultadoFinal();
+        return partida.estaGanada();
     }
 
     private char leerLetra() {
