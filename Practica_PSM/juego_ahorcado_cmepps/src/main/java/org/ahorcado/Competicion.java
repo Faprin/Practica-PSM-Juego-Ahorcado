@@ -5,10 +5,12 @@ import java.util.Scanner;
 public class Competicion {
 
     public static final int PARTIDAS = 5;
+    private static final int VICTORIAS_NECESARIAS = PARTIDAS / 2 + 1;
 
     private final Juego juego;
     private final Scanner entrada;
     private final String[] jugadores = new String[2];
+    private final int[] victorias = new int[2];
 
     public Competicion(Juego juego, Scanner entrada) {
         this.juego = juego;
@@ -21,7 +23,7 @@ public class Competicion {
             jugadores[i] = pedirNombre(i + 1);
         }
 
-        for (int ronda = 0; ronda < PARTIDAS; ronda++) {
+        for (int ronda = 0; ronda < PARTIDAS && !hayGanador(); ronda++) {
             int proponente = ronda % 2;
             int adivinador = 1 - proponente;
             System.out.printf("%n--- Partida %d: propone %s, adivina %s ---%n",
@@ -33,8 +35,17 @@ public class Competicion {
                 return;
             }
             boolean adivinada = juego.jugarPartida(new Partida(palabra));
-            System.out.println(jugadores[adivinador] + (adivinada ? " adivina la palabra." : " no la adivina."));
+            int ganador = adivinada ? adivinador : proponente;
+            victorias[ganador]++;
+            System.out.println("Punto para " + jugadores[ganador] + ".");
+            System.out.println("Marcador: " + jugadores[0] + " " + victorias[0]
+                    + " - " + victorias[1] + " " + jugadores[1]);
         }
+        System.out.println("\n¡Gana la competición " + jugadores[victorias[0] > victorias[1] ? 0 : 1] + "!");
+    }
+
+    private boolean hayGanador() {
+        return victorias[0] >= VICTORIAS_NECESARIAS || victorias[1] >= VICTORIAS_NECESARIAS;
     }
 
     private String pedirNombre(int numero) {
