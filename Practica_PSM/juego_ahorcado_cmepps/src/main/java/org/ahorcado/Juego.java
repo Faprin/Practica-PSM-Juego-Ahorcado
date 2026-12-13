@@ -37,6 +37,7 @@ public class Juego {
             System.out.println(switch (resultado) {
                 case ACIERTO -> "¡Bien! La letra está en la palabra.";
                 case FALLO -> "Esa letra no está en la palabra.";
+                case REPETIDA -> "Ya habías probado esa letra.";
                 case INVALIDA -> "Introduce una sola letra.";
             });
         }
@@ -54,6 +55,7 @@ public class Juego {
         System.out.println(dibujo.dibujar(partida.getFallos()));
         System.out.println("Palabra: " + partida.getPalabraOculta());
         System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
+        System.out.println("Letras probadas: " + partida.getLetrasProbadas());
         System.out.print("Introduce una letra: ");
     }
 

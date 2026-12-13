@@ -1,6 +1,7 @@
 package org.ahorcado;
 
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class Partida {
@@ -8,7 +9,7 @@ public class Partida {
     public static final int MAX_FALLOS = 6;
 
     private final String palabraSecreta;
-    private final Set<Character> aciertos = new HashSet<>();
+    private final Set<Character> letrasProbadas = new LinkedHashSet<>();
     private int fallos;
 
     public Partida(String palabraSecreta) {
@@ -23,8 +24,10 @@ public class Partida {
             return Resultado.INVALIDA;
         }
         char l = Character.toUpperCase(letra);
+        if (!letrasProbadas.add(l)) {
+            return Resultado.REPETIDA;
+        }
         if (palabraSecreta.indexOf(l) >= 0) {
-            aciertos.add(l);
             return Resultado.ACIERTO;
         }
         fallos++;
@@ -37,7 +40,7 @@ public class Partida {
             if (sb.length() > 0) {
                 sb.append(' ');
             }
-            sb.append(aciertos.contains(c) ? c : '_');
+            sb.append(letrasProbadas.contains(c) ? c : '_');
         }
         return sb.toString();
     }
@@ -46,13 +49,17 @@ public class Partida {
         return palabraSecreta;
     }
 
+    public Set<Character> getLetrasProbadas() {
+        return Collections.unmodifiableSet(letrasProbadas);
+    }
+
     public int getFallos() {
         return fallos;
     }
 
     public boolean estaGanada() {
         for (char c : palabraSecreta.toCharArray()) {
-            if (!aciertos.contains(c)) {
+            if (!letrasProbadas.contains(c)) {
                 return false;
             }
         }
