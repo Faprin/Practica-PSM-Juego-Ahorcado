@@ -1,0 +1,273 @@
+{
+  "schema_version": "PSM-CMEPPS-2026-E3",
+  "project_metadata": {
+    "student_id": "Jose Manuel Domínguez Segura",
+    "repository_url": "https://github.com/Faprin/Practica-PSM-Juego-Ahorcado",
+    "loc_counting_criterion": "LOC físicas de código Java de la rama main (sin líneas en blanco ni líneas que solo contienen comentarios), contadas con el contador de LOC de Process Dashboard; v1.0 con base vacía (B=0) y v1.1 con base = tag v1.0; T = B - D + A + R; clases = toda declaración de tipo (class, interface, enum, record), incluidas las anidadas; métodos = métodos declarados incluidos constructores, sin lambdas. Criterio idéntico en v1.0 y v1.1."
+  },
+  "metric_mapping_from_e1": [
+    {
+      "e1_original_name": "Esfuerzo estimado, total (min)",
+      "canonical_metric_id": "PLAN_EFFORT_ESTIMATED",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Esfuerzo real, total (min)",
+      "canonical_metric_id": "PLAN_EFFORT_ACTUAL",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Unidades comprometidas",
+      "canonical_metric_id": "PLAN_ISSUES_COMMITTED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Unidades completadas",
+      "canonical_metric_id": "PLAN_ISSUES_COMPLETED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Duración del trabajo (cycle time)",
+      "canonical_metric_id": "PLAN_UNIT_CYCLE_TIME",
+      "unit": "hours"
+    },
+    {
+      "e1_original_name": "Esfuerzo por actividad: esfuerzo real por fase PSP",
+      "canonical_metric_id": "RES_EFFORT_BY_PHASE",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Esfuerzo de corrección: tiempo de corrección de defectos (min)",
+      "canonical_metric_id": "RES_DEFECT_FIX_EFFORT",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Tamaño físico: LOC total (T)",
+      "canonical_metric_id": "SIZE_LOC_TOTAL",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "LOC nuevas y modificadas (A + M)",
+      "canonical_metric_id": "SIZE_LOC_DELTA",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "Tamaño estructural: número de clases por versión",
+      "canonical_metric_id": "SIZE_CLASSES_COUNT",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Tamaño estructural: número de métodos por versión",
+      "canonical_metric_id": "SIZE_METHODS_COUNT",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Inyección de defectos: defectos por fase de introducción",
+      "canonical_metric_id": "QUAL_DEFECTS_INJECTED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Eliminación de defectos: defectos por fase de eliminación",
+      "canonical_metric_id": "QUAL_DEFECTS_REMOVED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Regresión (A): defectos en funciones previamente correctas",
+      "canonical_metric_id": "QUAL_REGRESSION_DEFECTS",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Productividad física (LOC/h)",
+      "canonical_metric_id": "PERF_PRODUCTIVITY_LOC_H",
+      "unit": "loc_per_hour"
+    },
+    {
+      "e1_original_name": "Error firmado de estimación",
+      "canonical_metric_id": "PERF_ESTIMATION_ERROR_SIGNED",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "Error absoluto de estimación",
+      "canonical_metric_id": "PERF_ESTIMATION_ERROR_ABS",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "Frecuencia de publicación: release (URL, etiqueta, commit y fecha)",
+      "canonical_metric_id": "TECH_RELEASE_INFO",
+      "unit": "metadata"
+    },
+    {
+      "e1_original_name": "Entrega de cambios: tiempo entre commit y release",
+      "canonical_metric_id": "TECH_LEAD_TIME_DELIVERY",
+      "unit": "hours"
+    }
+  ],
+  "increments": {
+    "v1.0": {
+      "release_tag": "v1.0",
+      "release_url": "https://github.com/Faprin/Practica-PSM-Juego-Ahorcado/releases/tag/v1.0",
+      "release_date": null,
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 210,
+        "PLAN_EFFORT_ACTUAL": 152,
+        "PLAN_ISSUES_COMMITTED": 4,
+        "PLAN_ISSUES_COMPLETED": 4,
+        "PLAN_UNIT_CYCLE_TIME": null,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 9,
+          "design": 43,
+          "code": 47,
+          "compile": 6,
+          "test": 30,
+          "postmortem": 17
+        },
+        "RES_DEFECT_FIX_EFFORT": 1.8,
+        "SIZE_LOC_TOTAL": 154,
+        "SIZE_LOC_DELTA": 154,
+        "SIZE_CLASSES_COUNT": 6,
+        "SIZE_METHODS_COUNT": 16,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 1,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 1
+        },
+        "QUAL_REGRESSION_DEFECTS": null,
+        "PERF_PRODUCTIVITY_LOC_H": 60.79,
+        "PERF_ESTIMATION_ERROR_SIGNED": -27.62,
+        "PERF_ESTIMATION_ERROR_ABS": 27.62,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.0",
+          "date": null,
+          "commit": null
+        },
+        "TECH_LEAD_TIME_DELIVERY": null
+      },
+      "custom_metrics": {
+        "LOC_BREAKDOWN": {
+          "definition": "Medidas base de tamaño del contador de LOC de Process Dashboard: base, añadidas, modificadas, eliminadas, reutilizadas y total (T = B - D + A + R).",
+          "unit": "loc",
+          "value": {
+            "base": 0,
+            "added": 154,
+            "modified": 0,
+            "deleted": 0,
+            "reused": 0,
+            "total": 154
+          }
+        },
+        "DEFECT_DENSITY_PER_KLOC": {
+          "definition": "Defectos totales / (LOC añadidas y modificadas / 1000).",
+          "unit": "defects_per_kloc",
+          "value": 6.49
+        },
+        "PCT_DEFECTS_REMOVED_BEFORE_TEST": {
+          "definition": "Defectos eliminados en Diseño, Codificación y Compilación / defectos totales x 100.",
+          "unit": "percentage",
+          "value": 0.0
+        },
+        "FIX_EFFORT_PCT_OF_TOTAL": {
+          "definition": "Minutos de corrección de defectos / minutos totales de esfuerzo real x 100.",
+          "unit": "percentage",
+          "value": 1.18
+        },
+        "DISCARDED_FIRST_ATTEMPT_EFFORT": {
+          "definition": "Esfuerzo de un primer intento de v1.0 descartado (proyecto ahorcado_v1 de PD, 9 y 10 de diciembre de 2026). Figura como Orphaned Time en el respaldo de PD y NO está incluido en PLAN_EFFORT_ACTUAL ni en RES_EFFORT_BY_PHASE.",
+          "unit": "minutes",
+          "value": 113
+        }
+      }
+    },
+    "v1.1": {
+      "release_tag": "v1.1",
+      "release_url": "https://github.com/Faprin/Practica-PSM-Juego-Ahorcado/releases/tag/v1.1",
+      "release_date": null,
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 100,
+        "PLAN_EFFORT_ACTUAL": 94,
+        "PLAN_ISSUES_COMMITTED": 4,
+        "PLAN_ISSUES_COMPLETED": 4,
+        "PLAN_UNIT_CYCLE_TIME": null,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 8,
+          "design": 25,
+          "code": 27,
+          "compile": 7,
+          "test": 16,
+          "postmortem": 11
+        },
+        "RES_DEFECT_FIX_EFFORT": 0,
+        "SIZE_LOC_TOTAL": 237,
+        "SIZE_LOC_DELTA": 91,
+        "SIZE_CLASSES_COUNT": 7,
+        "SIZE_METHODS_COUNT": 23,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_REGRESSION_DEFECTS": 0,
+        "PERF_PRODUCTIVITY_LOC_H": 58.09,
+        "PERF_ESTIMATION_ERROR_SIGNED": -6.0,
+        "PERF_ESTIMATION_ERROR_ABS": 6.0,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.1",
+          "date": null,
+          "commit": null
+        },
+        "TECH_LEAD_TIME_DELIVERY": null
+      },
+      "custom_metrics": {
+        "LOC_BREAKDOWN": {
+          "definition": "Medidas base de tamaño del contador de LOC de Process Dashboard con base = tag v1.0: base, añadidas, modificadas, eliminadas, reutilizadas y total (T = B - D + A + R).",
+          "unit": "loc",
+          "value": {
+            "base": 154,
+            "added": 85,
+            "modified": 6,
+            "deleted": 2,
+            "reused": 0,
+            "total": 237
+          }
+        },
+        "DEFECT_DENSITY_PER_KLOC": {
+          "definition": "Defectos totales / (LOC añadidas y modificadas / 1000).",
+          "unit": "defects_per_kloc",
+          "value": 0.0
+        },
+        "PCT_DEFECTS_REMOVED_BEFORE_TEST": {
+          "definition": "Defectos eliminados en Diseño, Codificación y Compilación / defectos totales x 100. No definido si no hay defectos registrados.",
+          "unit": "percentage",
+          "value": null
+        },
+        "FIX_EFFORT_PCT_OF_TOTAL": {
+          "definition": "Minutos de corrección de defectos / minutos totales de esfuerzo real x 100.",
+          "unit": "percentage",
+          "value": 0.0
+        },
+        "PRODUCT_GROWTH_PCT": {
+          "definition": "(LOC totales v1.1 - LOC totales v1.0) / LOC totales v1.0 x 100.",
+          "unit": "percentage",
+          "value": 53.9
+        }
+      }
+    }
+  }
+}
