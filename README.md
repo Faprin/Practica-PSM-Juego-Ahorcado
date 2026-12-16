@@ -17,15 +17,6 @@ Juego del ahorcado en Java para consola. Se desarrolla de forma individual en do
 - Java 17 o superior
 - Maven 3.x
 
-## Compilar y ejecutar
-
-```bash
-mvn -q compile
-java -cp target/classes ahorcado.Main
-```
-
-Al arrancar (a partir de v1.1) se elige el modo: `1` para jugar contra el sistema y `2` para la competición de dos jugadores. En v1.0 la partida contra el sistema empieza directamente.
-
 ## Cómo se juega
 
 - Escribe una letra y pulsa Intro. Las letras acertadas aparecen en todas sus posiciones.
